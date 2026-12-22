@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Norte Studio Web — Web Express en 24 horas</title>
+  <meta name="description" content="Sitios web rápidos que convierten visitas en mensajes de WhatsApp en 24 horas.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-ink: #052e16;
+      --border: #263348;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem;
+      background: var(--surface);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .hero {
+      padding-block: clamp(3.5rem, 8vw, 6rem);
+      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.14), transparent 55%);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-block-end: 1.1rem;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4.8vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+    .lead {
+      margin: 0 0 2rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      max-width: 58ch;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+    section { padding-block: clamp(2.8rem, 6vw, 4.5rem); }
+    .section-title { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+    .section-sub { margin: 0 0 2rem; color: var(--muted); }
+    .pricing-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .price-card.featured {
+      border-color: rgba(34, 197, 94, 0.65);
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.08);
+    }
+    .price-tag {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .feat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .guarantee {
+      background: linear-gradient(135deg, #132338, #0f1b2d);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-block-start: 2rem;
+    }
+    .demo-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .demo-card h3 { margin: 0.2rem 0 0; font-size: 1.05rem; }
+    .demo-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .demo-meta { display: flex; gap: 0.45rem; }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+    .pill-muted {
+      background: var(--surface-2);
+      color: #cbd5e1;
+    }
+    .demo-links {
+      margin-block-start: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .link-btn {
+      color: #86efac;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .link-subtle {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: underline;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand" id="brandName">Norte Studio Web</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEs" aria-pressed="true">ES (ARS)</button>
+        <button type="button" class="lang-btn" id="btnEn" aria-pressed="false">EN (USD)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n-es="Entrega en 24 horas · Sin pagos mensuales obligatorios" data-i18n-en="24-Hour Delivery · Zero Mandatory Monthly Fees">Entrega en 24 horas · Sin pagos mensuales obligatorios</span>
+        <h1 data-i18n-es="Ves tu web funcionando primero. Pagás solo si te convence." data-i18n-en="See your live website first. Pay only if you love it.">Ves tu web funcionando primero. Pagás solo si te convence.</h1>
+        <p class="lead" data-i18n-es="Diseñamos sitios rápidos, pensados para celular y conectados directo a tu WhatsApp para negocios locales, consultorios, talleres y alojamientos." data-i18n-en="We build fast, mobile-first local business websites with instant quote forms, counter QR signs, and local SEO — ready to launch in 24 hours.">Diseñamos sitios rápidos, pensados para celular y conectados directo a tu WhatsApp para negocios locales, consultorios, talleres y alojamientos.</p>
+        <div class="cta-row">
+          <a id="heroWaCta" class="btn btn-primary" href="https://wa.me/5492645410325?text=Hola%20Ian%2C%20vi%20la%20web%20de%20Norte%20Studio%20Web%20y%20quiero%20pedir%20un%20borrador%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" data-i18n-es="Pedir mi borrador gratis por WhatsApp" data-i18n-en="Request My Free Live Preview">Pedir mi borrador gratis por WhatsApp</a>
+          <a class="btn" href="#ejemplos" data-i18n-es="Ver ejemplos reales" data-i18n-en="Browse Live Examples">Ver ejemplos reales</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios">
+      <div class="container">
+        <h2 class="section-title" data-i18n-es="Planes claros, sin letra chica" data-i18n-en="Simple, transparent pricing">Planes claros, sin letra chica</h2>
+        <p class="section-sub" data-i18n-es="Incluye hosting gratuito, cartel QR imprimible para tu mostrador y optimización de tu bio de Instagram." data-i18n-en="Includes free fast hosting, printable counter QR sign, and Google LocalBusiness structured data.">Incluye hosting gratuito, cartel QR imprimible para tu mostrador y optimización de tu bio de Instagram.</p>
+        <div class="pricing-grid">
+          <div class="price-card featured">
+            <span class="pill" data-i18n-es="Pago Único" data-i18n-en="One-Time Payment">Pago Único</span>
+            <h3 style="margin:0" data-i18n-es="Web Express 24h" data-i18n-en="Express Launch Site">Web Express 24h</h3>
+            <p class="price-tag" data-i18n-es="$85.000 ARS" data-i18n-en="$149 USD">$85.000 ARS</p>
+            <ul class="feat-list">
+              <li data-i18n-es="✓ Sitio mobile-first ultrarrápido con tus servicios y horarios" data-i18n-en="✓ Mobile-first fast site with your services & hours">✓ Sitio mobile-first ultrarrápido con tus servicios y horarios</li>
+              <li data-i18n-es="✓ Botón flotante + formulario de turno directo a WhatsApp" data-i18n-en="✓ Direct quote/booking modal + click-to-call / WhatsApp">✓ Botón flotante + formulario de turno directo a WhatsApp</li>
+              <li data-i18n-es="✓ BONUS: Cartel QR listo para imprimir en mostrador" data-i18n-en="✓ BONUS: Printable counter QR sign for walk-in clients">✓ BONUS: Cartel QR listo para imprimir en mostrador</li>
+              <li data-i18n-es="✓ BONUS: Hosting HTTPS gratis sin abono mensual" data-i18n-en="✓ BONUS: Free HTTPS hosting with zero monthly fee">✓ BONUS: Hosting HTTPS gratis sin abono mensual</li>
+              <li data-i18n-es="✓ Medios: Mercado Pago / Transferencia CBU-Alias" data-i18n-en="✓ Payment: USDT (TRC20/Polygon/Binance Pay) / Airtm / USD Transfer">✓ Medios: Mercado Pago / Transferencia CBU-Alias</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <span class="pill pill-muted" data-i18n-es="Opcional" data-i18n-en="Optional Care">Opcional</span>
+            <h3 style="margin:0" data-i18n-es="Soporte y Cambios Ilimitados" data-i18n-en="Monthly Updates & Care">Soporte y Cambios Ilimitados</h3>
+            <p class="price-tag" data-i18n-es="$25.000 ARS/mes" data-i18n-en="$39 USD/mo">$25.000 ARS/mes</p>
+            <ul class="feat-list">
+              <li data-i18n-es="✓ Actualizás precios, fotos o promos por WhatsApp en 24h" data-i18n-en="✓ Unlimited price, promo, and photo updates within 24h">✓ Actualizás precios, fotos o promos por WhatsApp en 24h</li>
+              <li data-i18n-es="✓ Conexión a tu dominio propio (.com.ar / .com)" data-i18n-en="✓ Custom domain connection & DNS management">✓ Conexión a tu dominio propio (.com.ar / .com)</li>
+              <li data-i18n-es="✓ Sin permanencia: cancelás cuando quieras" data-i18n-en="✓ Cancel anytime, no contracts">✓ Sin permanencia: cancelás cuando quieras</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guarantee">
+          <h3 style="margin:0 0 0.4rem" data-i18n-es="Garantía Cero Riesgo" data-i18n-en="Zero-Risk Preview Guarantee">Garantía Cero Riesgo</h3>
+          <p style="margin:0;color:#cbd5e1" data-i18n-es="Armamos primero una vista previa funcional con el nombre y datos reales de tu negocio. Si no te convence, no pagás $1 y la damos de baja en el acto." data-i18n-en="We build a live preview tailored to your business before you pay a dollar. If it doesn't fit your brand, you owe nothing and we take it down immediately.">Armamos primero una vista previa funcional con el nombre y datos reales de tu negocio. Si no te convence, no pagás $1 y la damos de baja en el acto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ejemplos">
+      <div class="container">
+        <h2 class="section-title" data-i18n-es="Borradores y demos activas" data-i18n-en="Live Preview Showcase">Borradores y demos activas</h2>
+        <p class="section-sub" data-i18n-es="Cada sitio se adapta visualmente al rubro, ciudad y estilo de contacto de cada negocio." data-i18n-en="Every site is tailored to the industry, city, and contact flow of each business.">Cada sitio se adapta visualmente al rubro, ciudad y estilo de contacto de cada negocio.</p>
+        <div class="demo-grid">
+          
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">ES</span>
+          <span class="pill pill-muted">dental</span>
+        </div>
+        <h3>Consultorio Odontológico MHG</h3>
+        <p>CABA, Buenos Aires</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/consultorio-mhg-caba/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/consultorio-mhg-caba/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">ES</span>
+          <span class="pill pill-muted">dental</span>
+        </div>
+        <h3>Neodental</h3>
+        <p>CABA, Buenos Aires</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/neodental-caba/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/neodental-caba/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">ES</span>
+          <span class="pill pill-muted">dental</span>
+        </div>
+        <h3>Odontovida</h3>
+        <p>CABA, Buenos Aires</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/odontovida-caba/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/odontovida-caba/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">ES</span>
+          <span class="pill pill-muted">auto</span>
+        </div>
+        <h3>Bull Power Taller</h3>
+        <p>Córdoba Capital</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/bull-power-cordoba/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/bull-power-cordoba/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">ES</span>
+          <span class="pill pill-muted">beauty</span>
+        </div>
+        <h3>Ton Image Estilistas</h3>
+        <p>Mendoza</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/ton-image-estilistas-mendoza/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/ton-image-estilistas-mendoza/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">EN</span>
+          <span class="pill pill-muted">beauty</span>
+        </div>
+        <h3>T &amp; L Nails</h3>
+        <p>Tampa, FL</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/t-l-nails-tampa/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/t-l-nails-tampa/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">EN</span>
+          <span class="pill pill-muted">beauty</span>
+        </div>
+        <h3>The Vintage Barbershop</h3>
+        <p>Tampa, FL</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/the-vintage-barbershop-tampa/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/the-vintage-barbershop-tampa/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">EN</span>
+          <span class="pill pill-muted">dental</span>
+        </div>
+        <h3>Hilltop Dental Group</h3>
+        <p>Denver, CO</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/hilltop-dental-group-denver/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/hilltop-dental-group-denver/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">EN</span>
+          <span class="pill pill-muted">auto</span>
+        </div>
+        <h3>Simon and Sons #1 Quality Auto Repair</h3>
+        <p>Phoenix, AZ</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/simon-and-sons-auto-repair-phoenix/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/simon-and-sons-auto-repair-phoenix/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">EN</span>
+          <span class="pill pill-muted">auto</span>
+        </div>
+        <h3>Half Price Auto Repair &amp; Performance</h3>
+        <p>Phoenix, AZ</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/half-price-auto-repair-phoenix/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/half-price-auto-repair-phoenix/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">ES</span>
+          <span class="pill pill-muted">dental</span>
+        </div>
+        <h3>Clinica Dental Canals</h3>
+        <p>Madrid, España</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/clinica-dental-canals-madrid/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/clinica-dental-canals-madrid/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <div class="demo-meta">
+          <span class="pill">ES</span>
+          <span class="pill pill-muted">cabins</span>
+        </div>
+        <h3>La Sofia Apart &amp; Wines</h3>
+        <p>Mendoza</p>
+        <div class="demo-links">
+          <a class="link-btn" href="./demos/la-sofia-apart-wines-mendoza/index.html" target="_blank" rel="noopener noreferrer" data-i18n-es="Ver demo en vivo →" data-i18n-en="View Live Demo →">Ver demo en vivo →</a>
+          <a class="link-subtle" href="./demos/la-sofia-apart-wines-mendoza/qr.html" target="_blank" rel="noopener noreferrer">QR</a>
+        </div>
+      </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem">
+      <span id="footerText">© 2026 Norte Studio Web · ianmartintemi@gmail.com</span>
+      <span style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="./presupuestopro/" style="color:#86efac;text-decoration:none;font-weight:700">PresupuestoPro Offline (ARS)</a>
+        <a href="./quoteforge/" style="color:#5eead4;text-decoration:none;font-weight:700">QuoteForge Offline (USD)</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btnEs = document.getElementById('btnEs');
+      const btnEn = document.getElementById('btnEn');
+      const brandName = document.getElementById('brandName');
+      const heroWaCta = document.getElementById('heroWaCta');
+      const footerText = document.getElementById('footerText');
+      const cfg = {
+        es: { name: "Norte Studio Web", wa: "https://wa.me/5492645410325?text=Hola%20Ian%2C%20vi%20la%20web%20de%20Norte%20Studio%20Web%20y%20quiero%20pedir%20un%20borrador%20para%20mi%20negocio.", email: "ianmartintemi@gmail.com" },
+        en: { name: "Northline Web Studio", wa: "https://wa.me/5492645410325?text=Hi%20Ian%2C%20I%20saw%20Northline%20Web%20Studio%20and%20would%20like%20a%20free%20website%20preview%20for%20my%20business.", email: "ianmartintemi@gmail.com" }
+      };
+
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+        btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+        brandName.textContent = cfg[lang].name;
+        heroWaCta.href = cfg[lang].wa;
+        footerText.textContent = '© ' + new Date().getFullYear() + ' ' + cfg[lang].name + ' · ' + cfg[lang].email;
+        document.querySelectorAll('[data-i18n-es]').forEach((el) => {
+          el.textContent = el.getAttribute(lang === 'es' ? 'data-i18n-es' : 'data-i18n-en');
+        });
+      }
+
+      btnEs.addEventListener('click', () => setLang('es'));
+      btnEn.addEventListener('click', () => setLang('en'));
+      if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
+    })();
+  </script>
+</body>
+</html>

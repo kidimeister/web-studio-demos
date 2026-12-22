@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PresupuestoPro Offline — Presupuestos PDF con tu Logo y Caja Diaria ($14.900 ARS)</title>
+  <meta name="description" content="Sistema 100% offline de presupuestos PDF con logo, historial y caja diaria. Pago único de por vida, sin abonos mensuales.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-ink: #042f2e;
+      --border: #263348;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(1040px, 100% - 2rem); margin-inline: auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; text-decoration: none; color: var(--ink); }
+    .switch-link { color: #5eead4; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.2rem);
+      background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.18), transparent 55%);
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: #99f6e4;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-block-end: 1rem;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .lead { margin: 0 0 1.6rem; color: var(--muted); font-size: 1.08rem; }
+    .price-box {
+      background: var(--surface);
+      border: 1px solid rgba(20, 184, 166, 0.55);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    }
+    .price-old { text-decoration: line-through; color: var(--muted); font-size: 1rem; }
+    .price-now { font-size: 2.35rem; font-weight: 900; color: #5eead4; margin: 0.15rem 0 0.35rem; letter-spacing: -0.03em; }
+    .price-sub { margin: 0 0 1.25rem; color: #cbd5e1; font-size: 0.92rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.8rem 1.25rem;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      width: 100%;
+      margin-block-end: 0.65rem;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .btn-primary { background: #22c55e; border-color: #22c55e; color: #052e16; }
+    .pay-note { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0 0; text-align: center; }
+    section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+    .section-title { margin: 0 0 1.4rem; font-size: clamp(1.45rem, 3vw, 2rem); }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; color: #5eead4; }
+    .card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.95rem 1.1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    thead th { background: #0f172a; color: var(--muted); font-size: 0.84rem; text-transform: uppercase; }
+    .bad { color: #fca5a5; }
+    .good { color: #86efac; font-weight: 800; }
+    .faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-block-end: 0.75rem;
+    }
+    .faq summary { cursor: pointer; font-weight: 700; }
+    .faq p { margin: 0.65rem 0 0; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">PresupuestoPro Offline</a>
+      <a class="switch-link" href="../quoteforge/">English Version ($19 USD)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Pago Único de por Vida · Sin Abonos · 100% Sin Internet</span>
+          <h1>Dejá de pagar abonos mensuales solo para mandar presupuestos prolijos y controlar tu caja.</h1>
+          <p class="lead">Cargás tu logo una vez, armás presupuestos o recibos PDF profesionales en 30 segundos, los enviás por WhatsApp y llevás tu caja diaria 100% offline en tu PC o celular.</p>
+        </div>
+        <div class="price-box">
+          <div class="price-old">$18.900 ARS</div>
+          <div class="price-now">$14.900 ARS</div>
+          <p class="price-sub">Precio lanzamiento · Entrega digital inmediata (Windows .exe + Universal .html)</p>
+          <a class="btn btn-primary" href="https://wa.me/5492645410325?text=Hola%20Ian%2C%20quiero%20comprar%20PresupuestoPro%20Offline%20(%2414.900%20ARS%20precio%20lanzamiento).%20Pasame%20el%20Alias%20o%20link%20de%20Mercado%20Pago%20para%20recibir%20la%20descarga." target="_blank" rel="noopener noreferrer">Comprar ahora por WhatsApp ($14.900)</a>
+          <a class="btn" href="mailto:ianmartintemi%40gmail.com?subject=Compra%20PresupuestoPro%20Offline%20(%2414.900%20ARS)&amp;body=Hola%20Ian%2C%20quiero%20comprar%20PresupuestoPro%20Offline%20(%2414.900%20ARS%20precio%20lanzamiento).%20Pasame%20el%20Alias%20o%20link%20de%20Mercado%20Pago%20para%20recibir%20la%20descarga.">Pedir por Email</a>
+          <p class="pay-note">Medios de pago: Mercado Pago / Transferencia CBU-Alias</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Todo lo que incluye la descarga</h2>
+        <div class="grid">
+          
+        <article class="card">
+          <h3>Presupuestos y Recibos PDF con tu Logo</h3>
+          <p>Configurás tu nombre, logo, CUIT, WhatsApp y Alias/CBU una sola vez. Numeración automática, descuentos, IVA opcional y PDF listo para enviar.</p>
+        </article>
+
+        <article class="card">
+          <h3>Cobro en 1 Clic → Caja Automática</h3>
+          <p>Controlá presupuestos en Borrador, Enviado, Aprobado o Cobrado. Al tocar &quot;Cobrar en Caja&quot;, el ingreso se registra automáticamente.</p>
+        </article>
+
+        <article class="card">
+          <h3>Caja Diaria + Exportación a Excel (CSV)</h3>
+          <p>Registrá ingresos y egresos por Efectivo, Transferencia, Mercado Pago o Tarjeta. Mirá tu saldo neto del mes y bajalo a Excel en 1 clic.</p>
+        </article>
+
+        <article class="card">
+          <h3>Clientes Frecuentes y Catálogo Rápido</h3>
+          <p>Guardá tus clientes y tus trabajos/precios habituales para armar nuevos presupuestos en menos de 30 segundos.</p>
+        </article>
+
+        <article class="card">
+          <h3>Versión Windows Portable (.exe)</h3>
+          <p>Sin instalaciones pesadas. Doble clic y guarda copia de respaldo automática en tu carpeta local datos\ cada vez que cargás algo.</p>
+        </article>
+
+        <article class="card">
+          <h3>Versión Universal (.html) para Celular y Mac</h3>
+          <p>Abrila en cualquier celular Android, iPhone, Mac o PC sin internet, con respaldo y restauración completa en JSON.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Compará lo que ahorrás en 1 año</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Compará lo que ahorrás en 1 año">
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Sistemas por abono mensual</th>
+                <th>PresupuestoPro Offline</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <th>Costo anual</th>
+          <td class="bad">$300.000+ por año</td>
+          <td class="good">$14.900 una sola vez</td>
+        </tr>
+
+        <tr>
+          <th>Funciona sin internet</th>
+          <td class="bad">No</td>
+          <td class="good">Sí (100% offline)</td>
+        </tr>
+
+        <tr>
+          <th>Privacidad de precios y caja</th>
+          <td class="bad">Servidores externos</td>
+          <td class="good">100% en tu dispositivo</td>
+        </tr>
+
+        <tr>
+          <th>Backup + Export Excel (CSV)</th>
+          <td class="bad">Solo planes caros</td>
+          <td class="good">Incluido gratis</td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        
+        <details class="faq">
+          <summary>¿Tengo que pagar algo todos los meses?</summary>
+          <p>No. Es pago único de por vida, sin vencimiento ni renovaciones.</p>
+        </details>
+
+        <details class="faq">
+          <summary>¿Cómo recibo el sistema después de pagar?</summary>
+          <p>Apenas confirmás el pago por Mercado Pago o transferencia, te envío el enlace de descarga directa con PresupuestoPro.exe, PresupuestoPro.html y la guía paso a paso.</p>
+        </details>
+
+        <details class="faq">
+          <summary>¿Emite factura electrónica AFIP/ARCA?</summary>
+          <p>Genera presupuestos, cotizaciones y recibos internos (comprobante X) en PDF con tu logo y datos + caja diaria. No se conecta a AFIP/ARCA justamente para funcionar 100% sin internet ni abonos.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <span>© 2026 Norte Studio Web</span>
+      <a href="../index.html" style="color:#94a3b8">Volver al Estudio Web</a>
+    </div>
+  </footer>
+</body>
+</html>

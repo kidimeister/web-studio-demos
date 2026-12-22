@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuoteForge Offline — Lifetime Quotes, Invoices &amp; Cashflow ($19 One-Time)</title>
+  <meta name="description" content="100% offline PDF quotes, invoices, and cashflow tracker for contractors and solo businesses. Zero monthly subscriptions.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-ink: #042f2e;
+      --border: #263348;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(1040px, 100% - 2rem); margin-inline: auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; text-decoration: none; color: var(--ink); }
+    .switch-link { color: #5eead4; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .hero {
+      padding-block: clamp(3rem, 7vw, 5.2rem);
+      background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.18), transparent 55%);
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: #99f6e4;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-block-end: 1rem;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .lead { margin: 0 0 1.6rem; color: var(--muted); font-size: 1.08rem; }
+    .price-box {
+      background: var(--surface);
+      border: 1px solid rgba(20, 184, 166, 0.55);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    }
+    .price-old { text-decoration: line-through; color: var(--muted); font-size: 1rem; }
+    .price-now { font-size: 2.35rem; font-weight: 900; color: #5eead4; margin: 0.15rem 0 0.35rem; letter-spacing: -0.03em; }
+    .price-sub { margin: 0 0 1.25rem; color: #cbd5e1; font-size: 0.92rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.8rem 1.25rem;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      width: 100%;
+      margin-block-end: 0.65rem;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .btn-primary { background: #22c55e; border-color: #22c55e; color: #052e16; }
+    .pay-note { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0 0; text-align: center; }
+    section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+    .section-title { margin: 0 0 1.4rem; font-size: clamp(1.45rem, 3vw, 2rem); }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; color: #5eead4; }
+    .card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.95rem 1.1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    thead th { background: #0f172a; color: var(--muted); font-size: 0.84rem; text-transform: uppercase; }
+    .bad { color: #fca5a5; }
+    .good { color: #86efac; font-weight: 800; }
+    .faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-block-end: 0.75rem;
+    }
+    .faq summary { cursor: pointer; font-weight: 700; }
+    .faq p { margin: 0.65rem 0 0; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">QuoteForge Offline</a>
+      <a class="switch-link" href="../presupuestopro/">Ver versión en Español (ARS)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">One-Time Payment · Zero Subscriptions · 100% Offline</span>
+          <h1>Stop paying $300+/year just to send branded PDF quotes and track cashflow.</h1>
+          <p class="lead">Upload your logo once, create sharp A4 PDF quotes &amp; invoices in 30 seconds, convert paid quotes to cashflow in 1 click, and keep 100% of your financial data on your own device.</p>
+        </div>
+        <div class="price-box">
+          <div class="price-old">$29 USD</div>
+          <div class="price-now">$19 USD</div>
+          <p class="price-sub">Lifetime license · Instant ZIP delivery (Windows .exe + Universal .html)</p>
+          <a class="btn btn-primary" href="https://wa.me/5492645410325?text=Hi%20Ian%2C%20I%20want%20to%20purchase%20QuoteForge%20Offline%20(%2419%20USD%20lifetime%20license).%20Please%20share%20payment%20instructions%20(USDT%20%2F%20Airtm%20%2F%20Transfer)." target="_blank" rel="noopener noreferrer">Buy Lifetime License via WhatsApp ($19)</a>
+          <a class="btn" href="mailto:ianmartintemi%40gmail.com?subject=Purchase%20QuoteForge%20Offline%20(%2419%20USD)&amp;body=Hi%20Ian%2C%20I%20want%20to%20purchase%20QuoteForge%20Offline%20(%2419%20USD%20lifetime%20license).%20Please%20share%20payment%20instructions%20(USDT%20%2F%20Airtm%20%2F%20Transfer).">Order via Email</a>
+          <p class="pay-note">Accepted payment methods: USDT (TRC20/Polygon/Binance Pay) / Airtm / USD Transfer</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Everything included out of the box</h2>
+        <div class="grid">
+          
+        <article class="card">
+          <h3>Branded PDF Quotes &amp; Invoices</h3>
+          <p>Add your logo, tax ID, currency (USD/EUR/GBP/ARS/MXN/CLP), discounts, optional tax, and payment terms. Export crisp A4 PDFs anytime.</p>
+        </article>
+
+        <article class="card">
+          <h3>1-Click Mark Paid → Cashflow</h3>
+          <p>Track Draft, Sent, Approved, and Paid quotes. Clicking &quot;Mark Paid&quot; automatically logs the income into your monthly ledger.</p>
+        </article>
+
+        <article class="card">
+          <h3>Monthly Cashflow &amp; Excel CSV</h3>
+          <p>See monthly income, expenses, net balance, and pending receivables by payment method (Bank, Card, Cash, USDT) and export CSV for Excel.</p>
+        </article>
+
+        <article class="card">
+          <h3>Saved Clients &amp; Price Catalog</h3>
+          <p>Autocomplete frequent clients and standard service prices so repeat quotes take under 30 seconds.</p>
+        </article>
+
+        <article class="card">
+          <h3>Portable Windows App (.exe)</h3>
+          <p>Zero installer, zero firewall warnings. Automatically saves atomic local JSON backups to your disk folder on every change.</p>
+        </article>
+
+        <article class="card">
+          <h3>Universal Offline Web App (.html)</h3>
+          <p>Works on macOS, Linux, iPhone, Android, or Windows with zero internet required plus 1-click JSON backup/restore.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Compare the 2-year cost</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Compare the 2-year cost">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Monthly SaaS Apps</th>
+                <th>QuoteForge Offline</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr>
+          <th>2-year cost</th>
+          <td class="bad">$360 – $720+</td>
+          <td class="good">$19 once</td>
+        </tr>
+
+        <tr>
+          <th>Works without internet</th>
+          <td class="bad">No</td>
+          <td class="good">Yes (100% offline)</td>
+        </tr>
+
+        <tr>
+          <th>Account / Cloud lock-in</th>
+          <td class="bad">Required</td>
+          <td class="good">None</td>
+        </tr>
+
+        <tr>
+          <th>Local disk backup &amp; CSV export</th>
+          <td class="bad">Higher tier only</td>
+          <td class="good">Included</td>
+        </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Quick Questions</h2>
+        
+        <details class="faq">
+          <summary>Do I ever pay monthly fees?</summary>
+          <p>Never. You pay $19 once and own the portable files forever with zero expiration.</p>
+        </details>
+
+        <details class="faq">
+          <summary>How do I receive the files?</summary>
+          <p>Right after confirming payment (USDT, Airtm, or USD transfer), you receive the direct ZIP download link containing QuoteForge.exe, QuoteForge.html, and the Quick Start Guide.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Does it work on Mac or phone?</summary>
+          <p>Yes. QuoteForge.html opens directly in Safari, Chrome, Edge, or Firefox on macOS, Android, iPhone, and Linux.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <span>© 2026 Northline Web Studio</span>
+      <a href="../index.html" style="color:#94a3b8">Back to Web Studio</a>
+    </div>
+  </footer>
+</body>
+</html>

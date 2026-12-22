@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simon and Sons #1 Quality Auto Repair | Phoenix, AZ</title>
+  <meta name="description" content="Simon and Sons #1 Quality Auto Repair en Phoenix, AZ. Fast scheduling, clear estimates, and dependable workmanship you can trust.">
+  <meta name="theme-color" content="#f59e0b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Simon and Sons #1 Quality Auto Repair",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Phoenix, AZ",
+    "addressLocality": "Phoenix, AZ",
+    "addressCountry": "US"
+  },
+  "telephone": "+1 (602) 274-1604",
+  "url": "https://kidimeister.github.io/web-studio-demos/demos/simon-and-sons-auto-repair-phoenix/"
+}
+  </script>
+  <style>
+    :root {
+      --bg: #0c1118;
+      --surface: #141c27;
+      --surface-alt: #1b2636;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-contrast: #0b1016;
+      --border: #243244;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .container {
+      width: min(1080px, 100% - 2rem);
+      margin-inline: auto;
+    }
+    .preview-ribbon {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.875rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .ribbon-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.6rem;
+    }
+    .ribbon-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .ribbon-link {
+      color: #cbd5e1;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .ribbon-btn {
+      background: #22c55e;
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.9rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 65%, #33240d 100%);
+      color: #f8fafc;
+      padding-block: clamp(3.2rem, 7vw, 5.5rem);
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-block-end: 1rem;
+    }
+    .rating-pill {
+      display: inline-flex;
+      margin-inline-start: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.2);
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .hero p.lead {
+      margin: 0 0 1.75rem;
+      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      opacity: 0.92;
+      max-width: 56ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 1.35rem;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      border-color: rgba(255,255,255,0.28);
+    }
+    .hero-panel {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-panel h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.88;
+    }
+    .info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+      font-size: 0.95rem;
+    }
+    .info-list strong { display: block; font-size: 0.8rem; opacity: 0.75; text-transform: uppercase; }
+    section { padding-block: clamp(2.8rem, 6vw, 4.5rem); }
+    .section-title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 0 0 2rem;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+    .cards {
+      display: grid;
+      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .card-num {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-block-end: 0.5rem;
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .band-alt {
+      background: var(--surface-alt);
+      border-block: 1px solid var(--border);
+    }
+    .trust-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: center;
+    }
+    .trust-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .trust-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    .check {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.85rem;
+      flex: none;
+      font-weight: 800;
+    }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .fab {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-end: 1.25rem;
+      z-index: 30;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.35);
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    /* Native modal dialog following Modern Web Guidance */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      width: min(460px, calc(100vw - 2rem));
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-block-end: 1rem;
+    }
+    .dialog-head h2 { margin: 0; font-size: 1.25rem; }
+    .icon-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 10px;
+      min-width: 44px;
+      min-height: 44px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-block-end: 1rem;
+    }
+    .field label {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .field input, .field select, .field textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:user-invalid, .field textarea:user-invalid {
+      border-color: #dc2626;
+    }
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="preview-ribbon" aria-label="Live preview">
+    <div class="container ribbon-inner">
+      <span><strong>DEMO:</strong> Live preview crafted for Simon and Sons #1 Quality Auto Repair</span>
+      <div class="ribbon-actions">
+        <a class="ribbon-link" href="./qr.html">Counter QR</a>
+        <a class="ribbon-btn" href="https://wa.me/5492645410325?text=Hi%20Ian%2C%20I&#39;m%20with%20Simon%20and%20Sons%20%231%20Quality%20Auto%20Repair.%20I%20saw%20the%20website%20preview%20and%20would%20like%20to%20launch%20it." target="_blank" rel="noopener noreferrer">Launch this site ($149 USD)</a>
+      </div>
+    </div>
+  </aside>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Simon and Sons #1 Quality Auto Repair</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#servicios">Services</a>
+        <a href="#confianza">Why Choose Us</a>
+        <a href="#ubicacion">Hours &amp; Location</a>
+        <a href="./qr.html">Counter QR</a>
+      </nav>
+      <button type="button" class="btn btn-primary" data-open-modal="booking">Book a Slot</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div>
+            <span class="badge">Local Auto Care &amp; Detailing</span>
+            
+          </div>
+          <h1>Reliable vehicle care with honest upfront quotes</h1>
+          <p class="lead">Fast scheduling, clear estimates, and dependable workmanship you can trust.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://wa.me/16022741604?text=Hi%20Simon%20and%20Sons%20%231%20Quality%20Auto%20Repair%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20request%20information." target="_blank" rel="noopener noreferrer">Get a Fast Quote</a>
+            <button type="button" class="btn btn-ghost" data-open-modal="booking">Book a Slot</button>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <h2>Simon and Sons #1 Quality Auto Repair · Phoenix, AZ</h2>
+          <ul class="info-list">
+            <li><strong>Service Area / Address</strong>Phoenix, AZ</li>
+            <li><strong>Business Hours</strong>Mon–Fri 8:00 AM – 6:00 PM · Sat 9:00 AM – 2:00 PM</li>
+            <li><strong>Phone</strong><a href="tel:16022741604">+1 (602) 274-1604</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <h2 class="section-title">Core Services</h2>
+        <p class="section-sub">Fast scheduling, clear estimates, and dependable workmanship you can trust.</p>
+        <div class="cards">
+          
+      <article class="card">
+        <span class="card-num">01</span>
+        <h3>Full Interior &amp; Exterior Detail</h3>
+        <p>Deep steam clean, stain removal, hand wash, and paint protection.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-num">02</span>
+        <h3>Diagnostics &amp; Preventive Service</h3>
+        <p>OBD-II diagnostics, brake inspection, fluid flushes, and tune-ups.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-num">03</span>
+        <h3>Paint Correction &amp; Ceramic Coating</h3>
+        <p>Swirl removal and durable gloss protection built for daily drivers.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-num">04</span>
+        <h3>Fleet &amp; Multi-Vehicle Maintenance</h3>
+        <p>Priority turnaround for work trucks and commercial vans.</p>
+      </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="confianza" class="band-alt">
+      <div class="container trust-grid">
+        <div>
+          <h2 class="section-title">Why Choose Us</h2>
+          <p class="section-sub">Simon and Sons #1 Quality Auto Repair · Phoenix, AZ</p>
+          <ul class="trust-list">
+            
+      <li>
+        <span class="check" aria-hidden="true">✓</span>
+        <span>Written estimate before any work starts</span>
+      </li>
+
+      <li>
+        <span class="check" aria-hidden="true">✓</span>
+        <span>Quick response with clear turnaround times</span>
+      </li>
+
+      <li>
+        <span class="check" aria-hidden="true">✓</span>
+        <span>Locally owned and backed by real reviews</span>
+      </li>
+          </ul>
+        </div>
+        <div class="contact-box" id="ubicacion">
+          <h3 style="margin:0">Hours &amp; Location</h3>
+          <p style="margin:0;color:var(--muted)"><strong>Service Area / Address:</strong> Phoenix, AZ</p>
+          <p style="margin:0;color:var(--muted)"><strong>Business Hours:</strong> Mon–Fri 8:00 AM – 6:00 PM · Sat 9:00 AM – 2:00 PM</p>
+          <p style="margin:0;color:var(--muted)"><strong>Phone:</strong> +1 (602) 274-1604</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Simon%20and%20Sons%20%231%20Quality%20Auto%20Repair%20Phoenix%2C%20AZ" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+            <a class="btn" style="border-color:var(--border)" href="tel:16022741604">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Simon and Sons #1 Quality Auto Repair — Phoenix, AZ</span>
+      <span><a href="./qr.html">Counter QR</a> · <a href="../../index.html">Website crafted by Northline Web Studio</a></span>
+    </div>
+  </footer>
+
+  <a class="fab" href="https://wa.me/16022741604?text=Hi%20Simon%20and%20Sons%20%231%20Quality%20Auto%20Repair%2C%20I%20saw%20your%20website%20and%20would%20like%20to%20request%20information." target="_blank" rel="noopener noreferrer" aria-label="Quick Quote">
+    <span>💬</span><span>Quick Quote</span>
+  </a>
+
+  <dialog id="bookingModal" closedby="any" aria-labelledby="bookingTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="bookingTitle">Request a Fast Quote or Appointment</h2>
+        <p style="margin:0.25rem 0 0;color:var(--muted);font-size:0.9rem">Share 3 quick details and send your request directly.</p>
+      </div>
+      <button type="button" class="icon-close" id="closeModalBtn" aria-label="Close">✕</button>
+    </div>
+    <form id="bookingForm">
+      <div class="field">
+        <label for="clientName">Your full name *</label>
+        <input id="clientName" name="clientName" type="text" required autocomplete="name" enterkeyhint="next">
+      </div>
+      <div class="field">
+        <label for="serviceSelect">Service needed</label>
+        <select id="serviceSelect" name="serviceSelect">
+          <option value="Full Interior &amp; Exterior Detail">Full Interior &amp; Exterior Detail</option>
+<option value="Diagnostics &amp; Preventive Service">Diagnostics &amp; Preventive Service</option>
+<option value="Paint Correction &amp; Ceramic Coating">Paint Correction &amp; Ceramic Coating</option>
+<option value="Fleet &amp; Multi-Vehicle Maintenance">Fleet &amp; Multi-Vehicle Maintenance</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="clientNotes">Brief details or preferred time</label>
+        <textarea id="clientNotes" name="clientNotes" rows="3" placeholder="e.g., Afternoon slot this week or quick estimate"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Send Request via WhatsApp / SMS</button>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('bookingModal');
+      const closeBtn = document.getElementById('closeModalBtn');
+      const form = document.getElementById('bookingForm');
+      const targetPhone = "16022741604";
+      const business = "Simon and Sons #1 Quality Auto Repair";
+      const lang = "en";
+
+      document.querySelectorAll('[data-open-modal="booking"]').forEach((btn) => {
+        btn.addEventListener('click', () => dialog.showModal());
+      });
+      closeBtn.addEventListener('click', () => dialog.close());
+
+      // Safari fallback for closedby="any"
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener('click', (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+                         rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+          if (!inside) dialog.close();
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get('clientName') || '').trim();
+        const service = String(fd.get('serviceSelect') || '').trim();
+        const notes = String(fd.get('clientNotes') || '').trim();
+        const msg = lang === 'es'
+          ? 'Hola ' + business + ', soy ' + name + '. Quiero consultar por: ' + service + (notes ? '. Detalle: ' + notes : '.')
+          : 'Hi ' + business + ', my name is ' + name + '. I would like info about: ' + service + (notes ? '. Details: ' + notes : '.');
+        const url = targetPhone
+          ? 'https://wa.me/' + targetPhone + '?text=' + encodeURIComponent(msg)
+          : 'https://wa.me/?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        dialog.close();
+      });
+    })();
+  </script>
+</body>
+</html>
